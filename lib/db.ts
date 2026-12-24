@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const url = process.env.SUPA_URL, key = process.env.SUPA_ANON;
 export const ready = Boolean(url && key);
 export const db = createClient(url || "http://localhost", key || "missing");
 export const CATS = ["Dark","Intellectual","Mind Game","Fantasy","Trauma","Adult","Shonen","Wars","Funny","Romance","Horror","Fiction","Sci-Fi"];

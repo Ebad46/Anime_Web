@@ -9,8 +9,8 @@ const OWNER_ID = "L";
 const OWNER_PASSWORD = "shinigami";
 
 function sessionKey() {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not configured");
+  const key = process.env.SUPA_SRK;
+  if (!key) throw new Error("SUPA_SRK is not configured");
   return key;
 }
 
@@ -25,7 +25,7 @@ function matches(value: string, expected: string) {
 }
 
 export function serverAuthConfigured() {
-  return Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL);
+  return Boolean(process.env.SUPA_SRK && process.env.SUPA_URL);
 }
 
 export function validOwnerCredentials(id: string, password: string) {
