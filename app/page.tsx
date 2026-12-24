@@ -149,7 +149,7 @@ export default function App() {
   }
   const csv = () => { const keys = Object.keys(all[0] ?? {}) as (keyof Anime)[]; download("anime.csv", [keys.join(","), ...all.map(a => keys.map(k => { let v = String(Array.isArray(a[k]) ? (a[k] as string[]).join("; ") : a[k] ?? ""); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }).join(","))].join("\n")); };
 
-  if (!ready) return <main><div className="panel"><h1>Almost there</h1><p>Add your Supabase URL and anon key to <code>.env.local</code>, then restart the app.</p></div></main>;
+  if (!ready) return <main><div className="panel"><h1>Almost there</h1><p>Add <code>SUPA_URL</code> and <code>SUPA_ANON</code> to <code>.env.local</code> locally or to the Vercel project environment variables, then rebuild or restart the app.</p></div></main>;
   const byCat = CATS.map(c => { const x = list.filter(a => a.categories.includes(c)); return { c, n: x.length, avg: avg(x), rated: x.filter(a => a.rating).length }; });
   const bars = (rows: [string, number, string][]) => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([k, v, t]) => <div className="bar" key={k}><span>{k}</span><i><em style={{ width: `${v / m * 100}%` }} /></i><b>{t}</b></div>); };
   const months = [...new Set(list.flatMap(a => a.completed_date?.slice(0, 7) ?? []))].sort().reverse().slice(0, 12);
